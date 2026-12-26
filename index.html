@@ -1,0 +1,499 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><title>Tikun: repairs for small landlords</title>
+<style>:root{--ink:#17212e;--ink2:#566070;--page:#e9edf0;--card:#fff;--line:#dce1e6;--field:#b9c1ca;--sun:#ffc93c;--red:#b3261e;--blue:#1d4f91;--soft:#f3f5f7;--font:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 var(--font);color:var(--ink);background:var(--page)}
+h1,h2,h3,p,fieldset,ol{margin:0;padding:0;border:0}h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em}h2{font-size:17px;line-height:1.3;font-weight:700}h3{font-size:13px;margin-top:12px;color:var(--ink2)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}small{font-size:13px;line-height:1.4;color:var(--ink2);display:block}
+:focus-visible{outline:3px solid #4b8df0;outline-offset:2px}.quiet{color:var(--ink2);font-size:14px}.error{color:var(--red);font-weight:600;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--ink);color:#fff}.btn.primary:hover{background:#2b3a4e}.btn.big{min-height:52px;font-size:17px}.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.link{border:0;background:none;padding:4px 0;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--field);border-radius:10px;background:#fff;font-size:16px}textarea{resize:vertical;display:block}
+.top{display:flex;align-items:center;gap:8px;padding:12px 24px;background:var(--ink);color:#fff}.top a{color:#fff;font-size:20px;font-weight:700;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}.top a i{width:12px;height:18px;background:var(--sun);border-radius:2px 2px 0 0}
+.top button{border:0;background:none;color:#fff;font-weight:600;font-size:14px;min-height:40px;padding:0 10px;border-radius:8px}.top button:hover{background:#ffffff22}.top #fixers{background:#ffffff1f}
+#warn{background:#ffe1de;padding:10px 24px}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);max-width:1360px;margin:0 auto;align-items:start}
+#rail{padding:20px 0 40px 24px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}#main{padding:20px 24px 80px;min-width:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.door{width:22px;height:30px;flex:none;display:block}.door.big{width:36px;height:48px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dcard{text-align:center}.dcard>button:first-child{width:100%;height:calc(100% - 30px);border:2px solid transparent;border-radius:12px;background:none;padding:8px 4px;display:grid;justify-items:center;align-content:start;gap:4px}.dcard>button:first-child:hover{background:#fff9}.dcard>button[aria-pressed=true]{background:#fff;border-color:var(--ink)}.dcard b{font-size:13px;line-height:1.25}
+.jobs{background:var(--card);border-radius:14px;padding:14px 8px 8px}.jobs h2{padding:0 8px 8px;display:flex;gap:8px;align-items:center}.jobs h2 span{color:var(--ink2)}.jobs h2 .link{margin-left:auto}.jobs .quiet{padding:8px}
+.job{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 8px;border-radius:10px;color:inherit;text-decoration:none}.job:hover{background:var(--soft)}.job[aria-current]{background:#dfe7f0}.job b{display:block;line-height:1.3}em{font-style:normal;font-weight:700;color:#8a4b00}
+.jobs summary,.more summary{cursor:pointer;font-weight:600;padding:10px 8px;font-size:14px}
+.pill{font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:6px;background:#e3e7eb;color:var(--ink);white-space:nowrap}.pill.u1{background:#d8e6f7}.pill.u2{background:var(--sun)}.pill.u3{background:var(--red);color:#fff}
+.next{display:grid;gap:6px}.next button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1.5px dashed var(--field);background:none;border-radius:10px;min-height:44px;padding:6px 12px;text-align:left;font-weight:600;color:var(--ink2)}.next span{font-size:12px;white-space:nowrap}
+.report{background:var(--sun);border-radius:18px;padding:32px;display:grid;gap:14px}.report h1{font-size:44px;letter-spacing:-.03em}.report>p{max-width:52ch}.report textarea{font-size:19px;line-height:1.45;border-color:var(--ink);padding:14px 16px}.report .btn{justify-self:start}legend{font-weight:700;padding:0 0 8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{cursor:pointer}.pick input{position:absolute;opacity:0}.pick span{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 14px 6px 10px;background:#ffffff8c;border:2px solid transparent;border-radius:10px;font-weight:600}.pick input:checked+span{background:#fff;border-color:var(--ink)}.pick input:focus-visible+span{outline:3px solid #4b8df0}
+.year{background:var(--card);border-radius:14px;padding:20px 24px;display:grid;gap:10px}.sum b{font-size:28px;line-height:1.2}.year a{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;padding:10px;margin:0 -10px;border-radius:10px}.year a:hover{background:var(--soft)}
+.back{color:var(--ink);font-weight:600;font-size:14px;justify-self:start;display:none}.title{display:flex;gap:14px;align-items:center}
+.hero{background:var(--ink);color:#fff;border-radius:18px;padding:24px 28px;display:grid;gap:12px}.hero>p:first-child{display:flex;gap:10px;align-items:center;font-size:14px}.hero h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;max-width:26ch;max-width:min(100%,30ch);text-wrap:balance}.hero .why{color:#d3dae3;max-width:62ch}.hero ol{padding-left:22px;font-size:17px;display:grid;gap:6px;max-width:58ch}.hero .btn{border-color:transparent}.hero .go{background:var(--sun);color:var(--ink)}.hero .go:hover{background:#ffd769}
+.hero.u3{background:var(--red)}.hero.u3 .pill{background:#fff;color:var(--red)}.hero.u3 .why{color:#ffe6e3}.hero.u3 .go{background:#ffffff26;color:#fff;border-color:#ffffff80}.hero.u3 .go:only-child,.hot{background:#fff;color:var(--red)}.hero.done{background:#24563a}.hero.done .btn{justify-self:start}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}.cols>div{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.step{background:var(--card);border-radius:14px;padding:18px 20px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);scroll-margin-top:12px;border:2px solid transparent}.step>header{display:flex;gap:10px;align-items:center}.step i{font-style:normal;font-weight:700;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e3e7eb;font-size:14px}.step.now{border-color:var(--ink)}.step.now i{background:var(--sun)}.step.ok i{background:#cfe6d6}.step>.link,.step>.btn{justify-self:start}
+.said{border-left:4px solid var(--sun);padding:2px 14px;font-size:18px;overflow-wrap:anywhere}.said:dir(rtl){border-left:0;border-right:4px solid var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:8px 14px;border:1.5px solid var(--field);border-radius:10px;background:#fff;text-align:left;font-weight:500}.chip:hover{border-color:var(--ink)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.fields label,.full,.short,dialog label:not(.check){display:grid;gap:4px;font-size:13px;font-weight:600;align-content:start}.short{max-width:180px}.check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}.check input{width:22px;height:22px;accent-color:var(--ink)}
+.more{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.more summary{padding:12px 0}.more[open]{padding-bottom:14px}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#e7f3e6;border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.lang{display:inline-flex;margin-left:auto;border:1.5px solid var(--field);border-radius:10px;overflow:hidden}.lang button{border:0;background:#fff;min-height:41px;padding:0 12px;font-size:14px}.lang button[aria-pressed=true]{background:#dfe7f0;font-weight:700}
+.opts{display:grid;gap:8px}.opt{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;padding:10px 14px 10px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px}.opt:hover{border-color:var(--ink)}.opt[aria-pressed=true]{border-color:var(--ink);background:#fff7dc;box-shadow:inset 0 0 0 1px var(--ink)}.av{width:40px;height:40px;border-radius:10px;background:#d8e6f7;display:grid;place-items:center;font-weight:700;font-size:14px}.sys .av{background:#e3e7eb}.opt em{font-size:12px;background:var(--sun);color:var(--ink);padding:2px 7px;border-radius:5px;margin-left:4px;white-space:nowrap}.price{font-size:13px;font-weight:600;text-align:right;max-width:92px}small.bad{color:var(--red);font-weight:600}small.good{color:#24663c;font-weight:600}small.info{color:var(--blue);font-weight:600}
+.pc{border-radius:12px;padding:14px 16px;background:#e2f1e6;display:grid;gap:8px}.pc.high{background:#ffe6e2}.warnbox{background:#ffe6e2;padding:10px 14px;border-radius:10px}#close{display:grid;gap:12px;justify-items:start}#close .fields{width:100%}
+.side{display:grid;gap:12px}.side section{background:#f6f8f9;border-radius:14px;padding:16px;display:grid;gap:8px;justify-items:start}.side h2{font-size:15px}.side .ask{background:#fff3cd;border:2px solid var(--sun)}.past{border-top:1px solid var(--line);padding-top:10px;width:100%;font-size:14px;overflow-wrap:anywhere}.past .btn{margin:8px 12px 0 0}.note{border-left:4px solid var(--blue);padding-left:10px;font-size:14px}
+.dock{display:none}.foot{max-width:1360px;margin:0 auto;padding:0 24px 40px;font-size:13px;color:var(--ink2)}
+dialog{border:0;padding:0;border-radius:18px;width:480px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);color:inherit;box-shadow:0 20px 60px #0004}dialog::backdrop{background:#17212e99}dialog>form,dialog>div{padding:22px 24px;display:grid;gap:14px}dialog footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}dialog footer .link{margin-right:auto}#fbody{display:grid;gap:8px}.dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:50;display:flex;gap:16px;padding:12px 18px;background:var(--ink);color:#fff;border:1px solid #ffffff40;border-radius:12px;width:max-content;max-width:calc(100vw - 32px)}#toast button{border:0;background:none;color:var(--sun);font-weight:700}
+
+/* full width layout */
+.top,.foot{padding-left:clamp(16px,3vw,48px);padding-right:clamp(16px,3vw,48px)}.foot{max-width:none}
+#main{padding:24px clamp(16px,3vw,48px) 48px;gap:20px;min-height:calc(100dvh - 120px);align-content:start}
+.dash{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.5fr) minmax(170px,.55fr);gap:20px;align-items:stretch}
+.cta{background:var(--sun);border-radius:18px;padding:28px 32px;display:grid;gap:12px;align-content:center;justify-items:start}.cta h1{font-size:36px;letter-spacing:-.025em;text-wrap:balance}.cta p{max-width:44ch}
+.dash .doors{gap:12px}.dcard{background:var(--card);border-radius:18px;padding:0 0 10px;display:grid;grid-template-rows:1fr auto}.dcard>button:first-child{height:auto;border-radius:18px;padding:18px 10px 8px;gap:10px}.dcard>button:first-child:hover{background:var(--soft)}.dcard .door.big{width:54px;height:72px}.dcard b{font-size:15px;display:block}
+.nums{display:grid;gap:14px;align-content:center;background:var(--ink);color:#d3dae3;border-radius:18px;padding:20px 24px}.nums p{font-size:14px;line-height:1.35}.nums b{display:block;color:#fff;font-size:28px;line-height:1.2}.nums .link{color:var(--sun);text-align:left}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}.col{background:#dde3e8;border-radius:16px;padding:14px 12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-height:260px;align-content:start}.col header{display:flex;justify-content:space-between;padding:0 4px}.col header span{font-weight:700;color:var(--ink2)}.col>.quiet{padding:0 4px;margin-top:-8px;font-size:13px}.col .link{justify-self:start;padding:4px}.none{color:var(--ink2);font-size:14px;border:1.5px dashed var(--field);border-radius:12px;padding:14px;text-align:center}
+.job{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:#fff;padding:14px;border-radius:12px;border:2px solid transparent}.job:hover{background:#fff;border-color:var(--ink)}.jt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start}.jn{font-size:14px;line-height:1.4}.c3 .job{padding:10px 14px;gap:4px;background:#ffffffa8}
+.next{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.next>div{display:flex;gap:10px;flex-wrap:wrap}.next button{gap:14px}
+.steps{display:flex;align-items:center;gap:28px;flex-wrap:wrap}.exit{color:var(--ink);font-weight:600;text-decoration:none;padding:8px 0}.steps ol{list-style:none;display:flex;flex:1;gap:8px;min-width:0}.steps li{flex:1;border-top:4px solid #c5cdd5;padding-top:8px;font-weight:600;color:var(--ink2)}.steps li.cur{border-color:var(--ink);color:var(--ink)}.steps li.past{border-color:var(--sun)}.steps li a,.steps li span{display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none}.steps i{font-style:normal}
+.report{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px;padding:56px clamp(24px,5vw,80px);min-height:min(620px,calc(100dvh - 230px));align-items:center}.report h1{font-size:clamp(44px,5.5vw,84px);line-height:1;margin-bottom:16px}.report p{font-size:18px}.rf{display:grid;gap:18px}.report textarea{font-size:21px}
+.title .pill{margin-left:auto;font-size:14px;padding:8px 12px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}.two>div{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.two.one{grid-template-columns:minmax(0,820px)}
+.card{background:var(--card);border-radius:16px;padding:22px 24px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.card h2{font-size:19px}.card>.link,.card>.btn{justify-self:start}.card.ask{background:#fff3cd;box-shadow:inset 0 0 0 2px var(--sun)}
+.pastr{display:flex;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid #0000001f;padding-top:12px;overflow-wrap:anywhere;flex-wrap:wrap}.pastr>div{flex:1 1 240px}.yn{display:flex;gap:12px;align-items:center}
+.hero .chip{background:transparent;border-color:#ffffff80;color:#fff}.hero .chip:hover{background:#ffffff1f}.hero .chip[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}.hero h2{font-size:30px}.hero legend{color:#fff}
+.opts h3{margin:8px 0 0}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0}dt{color:var(--ink2)}dd{margin:0;font-weight:600}
+.dock{display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;z-index:10;background:var(--page);border-top:1px solid #c5cdd5;padding:14px 0;margin-top:4px}.dock .btn:first-child{margin-right:auto}
+@media(max-width:1180px){.dash{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.nums{grid-column:1/-1;grid-auto-flow:column;padding:14px 24px;justify-content:start;gap:40px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.col{min-height:0}}
+@media(max-width:820px){.dash,.board,.two,.two.one,.report{grid-template-columns:minmax(0,1fr)}.top{padding-top:8px;padding-bottom:8px;gap:0}.top button{padding:0 8px;font-size:13px}#main{padding-top:16px;gap:14px}.dash{gap:12px}.cta{padding:22px 18px}.cta h1{font-size:30px}.cta .btn{width:100%}.dash .doors{grid-template-columns:minmax(0,1fr);gap:8px}.dcard{padding:0;grid-template-rows:auto;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:14px}.dcard>button:first-child{display:flex;text-align:left;padding:10px 12px;align-items:center}.dcard .door.big{width:28px;height:38px}.dcard .link{max-width:90px;padding:8px 12px 8px 0;font-size:13px;text-align:right}.nums{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:16px;padding:16px 18px}.nums b{font-size:24px}
+ .next>div{display:grid;width:100%}.steps{gap:8px}.exit{width:100%;padding:0}.steps li{font-size:13px}.report{padding:24px 18px;gap:18px;min-height:0}.report h1{font-size:40px;margin-bottom:8px}.report .btn{justify-self:stretch}.report p{font-size:16px}.report textarea{font-size:18px}.pick{display:grid}.hero{padding:20px 18px}.hero h2{font-size:24px}.card{padding:18px 16px}
+ .dock{margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:8px;background:#fff}.dock .btn{padding:8px 12px;font-size:14px}.dock .primary{flex:1}#toast{bottom:84px}}
+@media(prefers-reduced-motion:no-preference){.enter>*{animation:in .22s ease-out}@keyframes in{from{opacity:.3;transform:translateY(6px)}}}
+</style></head><body>
+<header class="top"><a href="#"><i></i>Tikun</a><button id="fixers">Fixers (<span id="fixn"></span>)</button><button id="empty">Start empty</button><button id="reset">Reset demo</button></header>
+<div id="warn" role="alert" hidden>This browser blocks saving. Your changes will be lost when you close the page.</div>
+<main id="main"></main>
+<p class="foot">Prototype. The demo repairs, fixers and prices are invented. Your data stays in this browser. Nothing is sent until you send it in WhatsApp. Advice comes from simple rules, not AI.</p>
+<dialog id="pd" aria-labelledby="pdt"><form id="pform"><h2 id="pdt">Apartment and lease notes</h2><label>Apartment name<input id="pname" dir="auto"></label><label>Lease rules about repairs, one per line<textarea id="please" dir="auto" rows="5" placeholder="Light bulbs: the tenant replaces them."></textarea></label><footer><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save</button></footer></form></dialog>
+<dialog id="fl" aria-labelledby="flt"><div><div class="dh"><h2 id="flt">Your fixers</h2><button class="btn sm" data-close>Done</button></div><button class="btn primary" id="fadd">Add a fixer</button><div id="fbody"></div></div></dialog>
+<dialog id="fx" aria-labelledby="fxt"><form id="fxform"><h2 id="fxt">Add a fixer</h2><label>Name<input id="x-name" dir="auto"></label><label>Trade<select id="x-trade"></select></label><label>Phone for WhatsApp<input id="x-phone" type="tel"></label><label>Usual visit price (₪)<input id="x-price" inputmode="decimal"></label><label>Note<input id="x-note" dir="auto"></label><label class="check"><input type="checkbox" id="x-we"> Works weekends</label><p class="error" id="x-err" role="alert" hidden></p><footer><button type="button" class="link" id="x-del">Remove fixer</button><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save</button></footer></form></dialog>
+<dialog id="nd" aria-labelledby="nt"><div><h2 id="nt"></h2><p><b>This does not work yet. It is the next phase.</b></p><p id="nb"></p><footer><button class="btn primary" data-close>OK</button></footer></div></dialog>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<script>/* Local rules. No AI, no network.
+   Keywords: "!" = strong (3 points), two or more words = 2 points, otherwise 1. "*" = any ending. */
+const PROS = {
+  plumber:['plumber','אינסטלטור'], electrician:['licensed electrician','חשמלאי מוסמך'], ac:['AC technician','טכנאי מזגנים'],
+  appliance:['appliance technician','טכנאי מוצרי חשמל'], locksmith:['locksmith','מנעולן'], gas:['licensed gas technician','טכנאי גז מוסמך'],
+  handyman:['handyman','הנדימן'], shutters:['window and shutter technician','טכנאי חלונות ותריסים'], damp:['damp and leak inspector','מאתר נזילות ורטיבות'],
+  pest:['licensed pest controller','מדביר מוסמך'], committee:['building committee','ועד הבית'], provider:['internet or TV company','ספק האינטרנט או הטלוויזיה'],
+  any:['handyman','הנדימן'], boiler:['boiler technician','טכנאי דודים']
+};
+const F = { // facts to ask for: [English, Hebrew, pattern that means we already know it]
+  photo:['A photo or short video of the problem','תמונה או סרטון קצר של הבעיה'],
+  since:['When it started, and if it happens all the time','מתי זה התחיל, והאם זה קורה כל הזמן',/since|yesterday|today|week|month|מאז|אתמול|היום|שבוע|חודש/i],
+  model:['A photo of the label with the brand and model number','תמונה של המדבקה עם היצרן ומספר הדגם',/model|דגם/i],
+  where:['Exactly where the water comes from','מאיפה בדיוק יוצאים המים',/under|sink|kitchen|bathroom|shower|ceiling|מתחת|כיור|מטבח|אמבטיה|מקלחת|תקרה/i],
+  neighbours:['If the neighbours have the same problem','האם גם אצל השכנים יש אותה בעיה',/neighbou?r|building|שכנ|בניין/i],
+  rooms:['Which rooms or items are affected','אילו חדרים או מכשירים מושפעים',/kitchen|bedroom|bathroom|living|half|whole|מטבח|חדר|סלון|חצי|כל הדירה/i],
+  stop:['If the water stops when you close the main tap','האם המים נעצרים כשסוגרים את הברז הראשי'],
+  size:['How big it is. Put a hand or a coin next to it in the photo','מה הגודל. כדאי לשים יד או מטבע ליד בתמונה'],
+  error:['What the display shows: error code or lights','מה מופיע בתצוגה: קוד שגיאה או נורות',/error|code|שגיאה|קוד/i],
+  what:['What exactly is broken and in which room','מה בדיוק התקלקל ובאיזה חדר'],
+  effect:['What you cannot use because of it','במה אי אפשר להשתמש בגלל זה']
+};
+/* q: one question that changes the advice. Each option: [label, urgency, next step, professional] */
+const ITEMS = [
+ {k:'gas',n:'Gas',he:'גז',pro:'gas',u:2,w:'!gas smell|!smell* gas|!smell* of gas|!gas leak*|!ריח גז|!ריח של גז|!דליפת גז|gas|גז',f:['since','neighbours'],
+  d:'Close the gas tap and call the gas company before anyone uses the stove',y:'Only a licensed gas technician may work on gas.',
+  q:['Is there a smell of gas now?',['Yes',3,'Tenant leaves now. Call the gas company emergency line, or 102 (fire)','gas'],['No, just no gas supply',1,'Check with the building committee if the gas is off for everyone, then call the gas company','gas']]},
+ {k:'ceiling',n:'Water from ceiling or neighbour',he:'מים מהתקרה או מהשכן',pro:'plumber',u:3,w:'!ceiling leak*|!through the ceiling|!from the ceiling|!neighbo*r upstairs|!upstairs neighbo*r|!מהתקרה|!השכן מלמעלה|!השכנה מלמעלה|ceiling|תקרה|תקרת',f:['where','since','photo'],
+  d:'Call the neighbour and the building committee now, so the water is closed at the source',y:'Every hour of water adds ceiling and paint damage.',
+  q:['Is water still coming in?',['Yes',3,'Get the water closed now: neighbour, then building committee. Then call a plumber','plumber'],['It stopped',2,'Find the source today, before you repair or paint the ceiling','plumber'],['Only a dry stain',1,'Find the source first. Do not pay for paint until it is found','damp']]},
+ {k:'below',n:'Leak to the neighbour below',he:'נזילה לשכן מלמטה',pro:'plumber',u:2,w:'!neighbo*r downstairs|!downstairs neighbo*r|!neighbo*r below|!apartment below|!neighbo*r under us|!שכן מלמטה|!שכנה מלמטה|!שכנים מלמטה|!דירה מתחת|!לשכן למטה',f:['where','stop','since','photo'],
+  d:'Close the main water tap of your apartment as a test, and ask the neighbour if the leak stops',y:'If it stops, the source is probably your pipes. Damage below grows every hour. Check your home insurance too.',
+  q:['Did closing the tap stop the leak?',['Not checked yet',2,'Close the main tap now and ask the neighbour if it stops','plumber'],['Yes, it stopped',2,'Keep the tap closed. Call a plumber today, and tell your home insurance before you pay','plumber'],['No, it continues',2,'It may be a drain or a shared pipe. Call the building committee and a leak inspector today','damp']]},
+ {k:'heating',n:'Heating',he:'חימום',pro:'ac',u:2,w:'!heating system|!no heating|!heating|!radiator*|heater|!underfloor|!רדיאטור*|!הסקה|!תנור חימום|!חימום תת רצפתי|!אין חימום',f:['rooms','model','error','photo'],
+  d:'Ask how the apartment is heated and if there is another heater for tonight. Then book the right technician',y:'In winter, heating should be handled the same day, mainly with children or older people.',
+  q:['How is it heated?',['Air conditioner',2,'Change remote batteries, set it to heat, wait 10 minutes. If still cold, book an AC technician','ac'],['Radiators or underfloor',2,'Ask the building committee if the shared heating is off. If not, book a heating technician','committee'],["Tenant's own heater",0,'It belongs to the tenant. If it smells or sparks, they must stop using it now','appliance']]},
+ {k:'boiler',n:'Boiler / hot water',he:'דוד / מים חמים',pro:'boiler',u:2,w:'!boiler*|!water heater*|!hot water|!solar heater|!דוד|!דוד שמש|!הדוד|!בוילר|!בויילר|!מים חמים|!מים חמימים|heating element|גוף חימום',f:['since','model','photo'],
+  d:'Ask one check first: is the boiler switch on, and did a breaker trip? Then book a boiler technician',y:'A switch or a breaker costs nothing to check. No hot water should be handled the same day.',
+  q:['What is the main problem?',['No hot water',2,'Check the switch and the breaker, then book a boiler technician for today','boiler'],['It drips',1,'Ask for two prices: repair and replacement. A leaking tank often comes back after a patch','boiler'],['It leaks a lot',3,'Turn off the boiler power and close its water tap now, then call a technician','boiler']]},
+ {k:'bulb',n:'Light bulb',he:'נורה',pro:'handyman',u:0,w:'!light bulb*|!lightbulb*|!bulb*|!נורה|!נורת|!הנורה|!נורות|!מנורה נשרפה',f:['photo'],
+  d:'Check your lease first. Then ask the tenant to try a new bulb before you send anyone',y:'A new bulb usually costs much less than a visit.',
+  q:['Did a new bulb help?',['Not tried yet',0,'Ask the tenant to try a new bulb first','handyman'],['New bulb does not work either',1,'It is probably the fitting or the wiring. Book an electrician','electrician']]},
+ {k:'electric',n:'Electricity',he:'חשמל',pro:'electrician',u:2,w:'!no electricity|!no power|!power keeps tripping|!keeps tripping|!power trip*|!electricity trip*|!power outage|!power cut|!breaker*|!fuse*|!short circuit|!electric* panel|!אין חשמל|!הפסקת חשמל|!קצר|!פקק חשמל|!נתיך|!לוח חשמל|!קופץ החשמל|!החשמל קופץ|!החשמל נפל|electric*|power|lights|trip*|חשמל|תאורה|פחת',f:['rooms','neighbours','photo'],
+  d:'Ask the tenant to unplug everything and try the breaker once. If it trips again, stop and call an electrician',y:'If one appliance causes it, you may not need a weekend visit.',
+  q:['Is it only this apartment?',['Whole building is out',2,'Call the electric company (103) or the building committee. Do not send an electrician yet','committee'],['Only this apartment',2,'Unplug everything, try the breaker once, then call a licensed electrician','electrician'],['It came back',1,'Find which appliance made it trip. Stop using that one','electrician']]},
+ {k:'socket',n:'Socket or switch',he:'שקע או מתג',pro:'electrician',u:2,w:'!socket*|!outlet*|!light switch|!wall switch|!שקע|!השקע|!שקעים|!מתג|!תקע',f:['photo','since'],
+  d:'Tenant stops using it and turns off its breaker. Book a licensed electrician',y:'A damaged socket can heat up. This is not a job for a handyman.',
+  q:['Any heat, burn marks or sparks?',['Yes',3,'Turn off the breaker for that socket now and call an electrician','electrician'],['No, just dead',1,'Test another device in it, check the breaker, then book an electrician','electrician']]},
+ {k:'ac',n:'Air conditioner',he:'מזגן',pro:'ac',u:1,w:'!air condition*|!aircon*|!ac|!a/c|!מזגן|!המזגן|!מזגנים|!מיזוג|cooling|קירור',f:['model','error','photo'],
+  d:'Get the model photo and ask the tenant to clean the filter, before you book an AC technician',y:'With the model number, the technician can bring the right part on the first visit.',
+  q:['After cleaning the filter and changing remote batteries?',['Not tried yet',1,'Ask the tenant to try both today. It is free','ac'],['Still not working',1,'Book an AC technician. Send the model photo before the visit','ac'],['It drips water inside',2,'Turn the AC off and book a technician to clear the drain pipe','ac']]},
+ {k:'fridge',n:'Fridge',he:'מקרר',pro:'appliance',u:2,w:'!fridge*|!refrigerator*|!freezer*|!מקרר|!המקרר|!מקפיא',f:['model','since','photo'],
+  d:'Check first who owns the fridge. If it is yours, get the model photo and book a technician for today',y:'Food spoils within hours, so this is more urgent than other appliances.',
+  q:['Whose fridge is it?',['Mine (came with the apartment)',2,'Get the model photo, check the warranty, and book a technician today','appliance'],["Tenant's",0,'It belongs to the tenant. Tell them clearly that they arrange it, and offer a contact','appliance']]},
+ {k:'oven',n:'Oven or stove',he:'תנור או כיריים',pro:'appliance',u:1,w:'!oven*|!stove*|!cooktop*|!hob|!burner*|!תנור|!התנור|!כיריים|!הכיריים',f:['model','error','photo'],
+  d:'Find out what exactly happens and get the model number, then book one visit',y:'The model number helps the technician bring the right part the first time.',
+  q:['What happens?',['Does not turn on',1,'Check the plug and the breaker first, then book a technician with the model number','appliance'],['Turns on, no heat',1,'Likely a part. Send the model number to the technician before the visit','appliance'],['Smell of gas',3,'Close the gas tap. Tenant leaves. Call the gas company emergency line, or 102 (fire)','gas']]},
+ {k:'washer',n:'Washing machine or dryer',he:'מכונת כביסה או מייבש',pro:'appliance',u:1,w:'!washing machine*|!washer*|!dryer*|!laundry machine|!מכונת כביסה|!מכונת הכביסה|!מייבש',f:['model','error','photo'],
+  d:'Check first who owns the machine. Then get the model and the error code',y:'If it belongs to the tenant, you may not need to do anything.',
+  q:['Whose machine is it?',['Mine',1,'Ask the tenant to clean the filter, get the error code, then book a technician','appliance'],["Tenant's",0,'It belongs to the tenant. They arrange the repair. You only handle the tap and the drain','appliance']]},
+ {k:'dishwasher',n:'Dishwasher',he:'מדיח כלים',pro:'appliance',u:1,w:'!dishwasher*|!dish washer|!מדיח|!המדיח|!מדיח כלים',f:['model','error','photo'],
+  d:'Check who owns it, ask the tenant to clean the filter, and get the model number',y:'A blocked filter is common and free to clean.',
+  q:['Whose dishwasher is it?',['Mine',1,'Clean the filter, get the error code and model, then book a technician','appliance'],["Tenant's",0,'It belongs to the tenant. They arrange the repair','appliance']]},
+ {k:'toilet',n:'Toilet',he:'אסלה / ניאגרה',pro:'plumber',u:2,w:'!toilet*|!flush*|!cistern|!אסלה|!האסלה|!ניאגרה|!הניאגרה|!שירותים|!השירותים|!הדחה',f:['photo','since'],
+  d:'Close the small tap next to the toilet, then book a plumber at a normal weekday price',y:'Closing the tap stops the water waste and gives you time to compare prices.',
+  q:['Is there another toilet that works?',['No',2,'Book a plumber for today. This is the only toilet','plumber'],['Yes',1,'Close the tap of this toilet and book a plumber for a normal hour','plumber'],['It overflows',3,'Stop flushing, close the tap, and call a plumber now','plumber']]},
+ {k:'drain',n:'Drain or sewage',he:'ניקוז / סתימה',pro:'plumber',u:1,w:'!drain*|!clog*|!blocked|!blockage|!sewage|!sewer*|!סתימה|!סתום|!סתומה|!נסתם|!נסתמה|!ביוב|!ניקוז',f:['where','neighbours','photo'],
+  d:'Ask if one drain or several are blocked. One drain: try a plunger first. Several: call a plumber today',y:'Several blocked drains can mean the shared pipe, which may be for the building committee.',
+  q:['How many drains are blocked?',['One',1,'Ask the tenant to clear hair and try a plunger. If it stays blocked, book a plumber','plumber'],['Several, or sewage comes up',3,'Stop using water. Call the building committee and a plumber now','plumber']]},
+ {k:'water',n:'Water supply or pressure',he:'אספקת מים / לחץ מים',pro:'plumber',u:2,w:'!no water|!no running water|!water pressure|!low pressure|!אין מים|!לחץ מים|!לחץ המים|!זרם חלש',f:['neighbours','rooms','since'],
+  d:'Ask one thing first: do the neighbours have water?',y:'If the whole building has no water, a private plumber cannot help and you save the visit.',
+  q:['Do the neighbours have water?',['No, they are out too',2,'Call the building committee or the local water company. Do not send a plumber','committee'],['Yes, only us',2,'Check that the main tap is open, then book a plumber for today','plumber']]},
+ {k:'tap',n:'Tap or pipe leak',he:'ברז או נזילה בצנרת',pro:'plumber',u:2,w:'!washing machine tap|!pipe*|!faucet*|!tap|!taps|!leak*|!burst|!puddle|!שלולית|!ברז|!הברז|!נזילה|!נוזל|!נוזלת|!צינור|!הצינור|!דליפה|drip*|water|sink|מטפטף|מטפטפת|מים|כיור',f:['where','stop','photo'],
+  d:'Find out exactly where the water comes from, and close the nearest tap until the plumber comes',y:'"There is a leak" cost one landlord 6 messages in 2 days. Ask for everything in one message.',
+  q:['Is the water under control?',['Still flowing',3,'Close the main water tap now, then call a plumber','plumber'],['Closed or in a bucket',1,'You have time. Get a photo and compare prices before you book','plumber']]},
+ {k:'keys',n:'Lost key',he:'מפתח אבוד',pro:'locksmith',u:1,w:'!lost my key*|!lost the key*|!lost key*|!lost her key*|!lost his key*|!איבדתי את המפתח|!איבדתי מפתח|!מפתח אבוד|!אבד לי המפתח|!אבד המפתח|key|keys|מפתח|המפתח|מפתחות',f:['effect','photo'],
+  d:'Check your lease and look for a spare key before you pay a locksmith',y:'In the log, one landlord paid ₪450 for something the lease put on the tenant.',
+  q:['Is the tenant locked out now?',['Yes',2,'Try a spare key first. If there is none, agree on the locksmith price before the work starts','locksmith'],['No',0,'Copy the spare key. Replace the cylinder only if the lost key can be linked to the address','locksmith']]},
+ {k:'lock',n:'Door lock',he:'מנעול',pro:'locksmith',u:2,w:'!lock|!locks|!locked out|!cannot lock|!can\'t lock|!door handle|!מנעול|!המנעול|!לא ננעל|!לא ננעלת|!לא נועל|!ידית|cylinder|צילינדר',f:['photo','effect'],
+  d:'Book a locksmith for today and agree on the full price before the work starts',y:'A door that does not lock is a safety problem. Agreeing on the price first avoids a surprise bill.',
+  q:['Can the front door be locked?',['No, or tenant is locked out',2,'Send a locksmith now. Get the full price in writing first','locksmith'],['Yes, or it is an inside door',1,'Book a normal weekday visit and compare two prices','locksmith']]},
+ {k:'window',n:'Window or shutter',he:'חלון או תריס',pro:'shutters',u:1,w:'!window*|!shutter*|!blind*|!glass|!trissim|!חלון|!החלון|!חלונות|!תריס|!התריס|!תריסים|!זכוכית|safe room|mamad|ממד|ממ״ד|ממ"ד',f:['size','photo','effect'],
+  d:'Ask if it closes and locks. Then send a photo with the size to a window technician',y:'With a photo and the size, the technician can bring the right part.',
+  q:['Is it safe and closed?',['No: broken glass, open to outside, or safe room',2,'Keep people away from the glass, cover it, and book a technician for today','shutters'],['Yes, only stuck',1,'Send photo and size, and book a normal weekday visit','shutters']]},
+ {k:'mold',n:'Mold or damp',he:'עובש או רטיבות',pro:'damp',u:1,w:'!mold*|!mould*|!damp*|!moisture|!wet wall|!עובש|!רטיבות|!קיר רטוב|!הקיר רטוב',f:['size','where','since','photo'],
+  d:'Find where the water comes from before you pay a painter',y:'In the log, a landlord paid ₪800 for paint and the mold came back after a month.',
+  q:['What is near it?',['Pipe, bathroom or roof',1,'Book a leak inspection first. Paint only after the source is fixed','damp'],['Cold outside wall or closed room',1,'Ask the tenant to air the room daily for 2 weeks, and check the outside wall','damp'],['Not sure',1,'Ask for a wide photo and a close photo, then book a leak inspection','damp']]},
+ {k:'intercom',n:'Intercom or entrance',he:'אינטרקום / כניסה',pro:'committee',u:1,w:'!intercom*|!buzzer|!building door|!building entrance|!אינטרקום|!האינטרקום|!דלת הבניין|!הכניסה לבניין',f:['neighbours','since'],
+  d:'Ask the building committee before you pay anyone',y:'In the log, the committee fixed it for ₪0 because the whole building had the problem.',
+  q:['Do the neighbours have it too?',['Yes',1,'Report it to the building committee. No private technician','committee'],['Only this apartment',1,'Ask the committee which company services it, then book them','committee']]},
+ {k:'building',n:'Elevator or shared area',he:'מעלית או שטח משותף',pro:'committee',u:1,w:'!elevator*|!lift|!stairwell|!staircase|!lobby|!parking|!roof|!garage|!gate|!שער|!מעלית|!המעלית|!חדר מדרגות|!לובי|!חניה|!חנייה|!גג',f:['neighbours','photo'],
+  d:'Report it to the building committee. Do not send a private technician',y:'Shared areas are normally handled by the building, not by one landlord.',
+  q:['Is someone stuck or in danger?',['Yes',3,'Call the elevator emergency number shown inside it, or 102 (fire and rescue)','committee'],['No',1,'Report it to the committee and ask for a date','committee']]},
+ {k:'pests',n:'Pests',he:'מזיקים',pro:'pest',u:1,w:'!cockroach*|!roach*|!ant|!ants|!mice|!mouse|!rat|!rats|!pest*|!bed bug*|!bedbug*|!termite*|!wasp*|!insect*|!ג׳וק*|!ג\'וק*|!גוקים|!תיקנים|!מקקים|!נמלים|!עכבר*|!חולדה|!חולדות|!פשפש*|!טרמיטים|!מזיקים|bugs|חרקים',f:['photo','rooms','neighbours'],
+  d:'Get a photo and ask where they come from. Then get a price with a guarantee from a licensed pest controller',y:'The type of pest and the source decide the treatment. A guarantee covers a second visit.',
+  q:['Is it also outside the apartment?',['Yes, stairs or neighbours',1,'Ask the building committee for one treatment of the whole building','committee'],['Only inside',1,'Book a licensed pest controller and ask for a written guarantee','pest']]},
+ {k:'wall',n:'Wall, floor or paint',he:'קיר, רצפה או צבע',pro:'handyman',u:1,w:'!tile*|!floor*|!plaster|!crack*|!paint*|!parquet|!אריח*|!מרצפת|!מרצפות|!רצפה|!הרצפה|!טיח|!סדק*|!צבע|!פרקט|wall|walls|קיר|הקיר',f:['size','since','photo'],
+  d:'Get a photo with the size, and check that no water is behind it, before you book a handyman',y:'If water is the cause, a cosmetic repair will not last.',
+  q:['Is it wet, growing, or falling?',['Yes',2,'Keep people away and get it checked before any cosmetic repair','damp'],['No',0,'Not urgent. Join it with the next handyman visit','handyman']]},
+ {k:'furniture',n:'Furniture or cabinet',he:'ריהוט או ארון',pro:'handyman',u:0,w:'!cabinet*|!closet*|!wardrobe*|!drawer*|!shelf|!shelves|!hinge*|!countertop|!sofa|!table|!chair*|!bed frame|!mirror|!ארון|!הארון|!ארונות|!מגירה|!מדף|!ציר|!ספה|!שולחן|!כיסא|!מראה|bed|מיטה',f:['photo','effect'],
+  d:'Check who owns it and get a photo. If it is yours, join it with the next handyman visit',y:'One visit for several small jobs is cheaper than several visits.',
+  q:['Could it fall or hurt someone?',['Yes',2,'Tenant stops using it and moves it down if safe. Book a handyman soon','handyman'],['No',0,'Not urgent. Join it with other small jobs','handyman']]},
+ {k:'internet',n:'Internet or TV',he:'אינטרנט או טלוויזיה',pro:'provider',u:0,w:'!internet|!wifi|!wi-fi|!router|!tv|!television|!cable tv|!אינטרנט|!האינטרנט|!ראוטר|!טלוויזיה|!וויי פיי',f:['since','error'],
+  d:'Ask whose name is on the contract. That person calls the company support',y:'The company normally checks the line by phone first.',
+  q:['Whose contract is it?',["Tenant's",0,'The tenant calls the company. Nothing for you to pay now','provider'],['Mine',1,'Call the company support and open a ticket','provider']]},
+ {k:'detector',n:'Smoke or gas detector',he:'גלאי עשן או גז',pro:'handyman',u:1,w:'!smoke detector*|!smoke alarm*|!gas detector*|!fire alarm|!גלאי|!גלאי עשן|!גלאי גז',f:['photo'],
+  d:'First make sure there is no smoke or smell of gas. Then ask the tenant to change the battery',y:'A short beep every minute usually means a weak battery.',
+  q:['Short beep or full alarm?',['Short beep',0,'Change the battery','handyman'],['Full alarm',3,'Leave the apartment and call 102 (fire) if there is smoke or a smell of gas','handyman']]},
+ {k:'door',n:'Door',he:'דלת',pro:'handyman',u:1,w:'!door|!doors|!דלת|!הדלת|!דלתות',f:['photo','effect'],
+  d:'Ask if it is the front door and if it closes. Then send a photo to a handyman',y:'A front door that does not close is urgent. An inside door can wait.',
+  q:['Is it the front door?',['Yes, and it does not close',2,'Book someone for today, and agree on the price first','locksmith'],['No, or it still closes',0,'Join it with the next handyman visit','handyman']]}
+];
+const OTHER = {k:'other',n:'Something else',he:'אחר',pro:'any',u:1,f:['what','effect','since','photo'],
+  d:'Send the tenant one message that asks for everything: what, where, since when, and a photo. Then decide who to call',y:'We do not know this item, so the safe first step is to get facts before you pay for a visit.',
+  q:['What does it affect?',['Safety, water, power or the front door',2,'Handle it today. Get a photo now and call a suitable professional','any'],['Daily use, but it is safe',1,'Get a photo and one price before you book','any'],['Only comfort or looks',0,'It can wait. Join it with the next visit','any']]};
+const byKey = k => ITEMS.find(i=>i.k===k) || OTHER;
+const isHe = s => /[א-ת]/.test(s);
+const clean = s => String(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ');
+function kw(w){
+  const esc = w.replace(/[.+?^${}()|[\]\\/]/g,'\\$&').replace(/\*/g, isHe(w)?'[א-ת]*':"[a-z']*");
+  return isHe(w) ? new RegExp('(?:^|[^א-ת])[והבלמשכ]{0,3}'+esc+'(?![א-ת])') : new RegExp('(?:^|[^a-z])'+esc+'(?![a-z])');
+}
+ITEMS.forEach(i=>{ i.rx = i.w.split('|').map(w=>{const strong=w[0]==='!'; if(strong) w=w.slice(1); return {w:w.replace(/\*/g,''), r:kw(w), p:(strong?3:1)+(w.includes(' ')?1.5:0)}}) });
+/* Fixtures win over the general "leak" item: a toilet that leaks is a toilet problem. */
+function classify(text){
+  const t = clean(text).replace(/on the ([a-z]+ )?floor|על הרצפה|ceiling fan|water filter|(no|without) (smell of gas|gas smell)|(אין|בלי) ריח (של )?גז|מסנן (ה)?מים/g,' ');
+  return ITEMS.map((i,n)=>{const hits=i.rx.filter(x=>x.r.test(t)); return {k:i.k, s:hits.length?Math.max(...hits.map(h=>h.p))+hits.length*.1-(i.k==='tap'&&!/washing machine tap/.test(t)?1:0):0, words:hits.map(h=>h.w), n}})
+    .filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.n-b.n);
+}
+const DANGER = [
+ {k:'gas',rx:/(smell\w*( of| like)? gas|gas (smell|leak)|ריח (של )?גז|דליפת גז|(מריח\S*|מריחים) (כמו )?גז)/, t:'Possible gas leak',
+  s:['No flames, no smoking, and do not touch light switches','Open windows, close the gas tap if it is easy to reach, and leave the apartment','From outside, call the gas company emergency line, or 102 (fire)'],
+  h:['לא להדליק אש ולא לגעת במתגי חשמל','לפתוח חלונות, לסגור את ברז הגז אם קל להגיע אליו, ולצאת מהדירה','מבחוץ, להתקשר למוקד החירום של חברת הגז או ל-102 (כיבוי אש)']},
+ {k:'fire',rx:/(smoke|fire\b|flames?|burning smell|smell\w*( of| like)? (something )?burn|sparks?|sparking|electric shock|electrocut|got a shock|עשן|שריפה|אש\b|להבות|ריח (של )?שרוף|ריח שריפה|ניצוצ|התחשמל|מתחשמל|זרם חשמלי)/, t:'Fire or electric shock risk',
+  s:['Do not touch the item. If the electric panel is dry and safe to reach, turn off the main breaker','If there is smoke or fire, everyone leaves and calls 102 (fire). If someone is hurt, call 101','Do not turn it back on until a licensed electrician checks it'],
+  h:['לא לגעת במכשיר. אם הלוח יבש ובטוח לגשת אליו, להוריד את המפסק הראשי','אם יש עשן או אש, כולם יוצאים ומתקשרים ל-102 (כיבוי אש). אם מישהו נפגע, 101','לא להדליק שוב עד שחשמלאי מוסמך בודק']},
+ {k:'wetpower',test:t=>/(water|leak|drip|wet|flood|מים|נזיל|נוזל|מטפטף|רטוב|הצפה)/.test(t)&&/(socket|outlet|electric|light fixture|lamp|breaker|fuse|שקע|חשמל|מנורה|גוף תאורה|נתיך)/.test(t)&&!/(boiler|water heater|דוד|בוילר|electricity bill)/.test(t), t:'Water near electricity',
+  s:['Keep away from the wet area. Turn off the main breaker only if you can reach it with dry hands and dry floor','Close the main water tap','Call a licensed electrician and a plumber'],
+  h:['להתרחק מהאזור הרטוב. להוריד מפסק ראשי רק אם הידיים והרצפה יבשות','לסגור את ברז המים הראשי','להתקשר לחשמלאי מוסמך ולאינסטלטור']},
+ {k:'flood',rx:/(flood|burst|pouring|gushing|water everywhere|won't stop leaking|הצפה|מוצף|מוצפ|התפוצץ|מים בכל|שוטף מים|פרץ)/, t:'Active flooding',
+  s:['Close the main water tap of the apartment now','Move electric items away, and stay out of water that touches sockets','Call a plumber, and tell the neighbour below'],
+  h:['לסגור עכשיו את ברז המים הראשי של הדירה','להרחיק מכשירי חשמל ולא לעמוד במים שנוגעים בשקעים','להתקשר לאינסטלטור ולעדכן את השכן מלמטה']},
+ {k:'stuck',rx:/(stuck in(side)? the (elevator|lift)|trapped|תקוע\S* במעלית|לכוד)/, t:'Someone may be trapped',
+  s:['Call the elevator emergency number, or 102 (fire and rescue)','Stay in contact with the person','Tell the building committee'],
+  h:['להתקשר למוקד החירום של המעלית או ל-102','להישאר בקשר עם מי שתקוע','לעדכן את ועד הבית']}
+];
+function danger(text){
+  const t = clean(text).replace(/(smoke|gas|fire) (detector|alarm)s?/g,' ').replace(/גלאי (עשן|גז)/g,' ')
+    .replace(/\b(no|not any|without|isn't any|there isn't) (gas smell|smell of gas|smell of burning|burning smell|smoke|sparks?|fire|flood\w*)( or (smoke|sparks?|fire|smell of gas|burning smell))?/g,' ')
+    .replace(/(אין|בלי|ללא) (ריח (של )?(גז|שרוף)|עשן|ניצוצות|אש|הצפה)/g,' ').replace(/fire(place| door)/g,' ');
+  return DANGER.find(d=>d.rx?d.rx.test(t):d.test(t)) || null;
+}
+const FRAGILE = /(\bbaby\b|newborn|pregnant|elderly|disabled|wheelchair|oxygen|תינוק|בהיריון|בהריון|קשיש|מבוגרת|נכה|כיסא גלגלים|חמצן)/;
+const KEY='tikun-v2', DAY=864e5;
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'), iso=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const today=()=>iso(Date.now()), ago=n=>iso(Date.now()-n*DAY), fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}), fmtY=d=>fmt(d)+' '+d.slice(0,4);
+const money=n=>'₪'+Number(n||0).toLocaleString('en-US');
+const U=['Can wait','This week','Today','Act now'];
+const COLORS=['#d9593d','#2f6fb3','#4d8a4a'];
+const TRADES=['plumber','boiler','electrician','ac','appliance','locksmith','gas','handyman','shutters','damp','pest'];
+const tradeName=t=>{const s=PROS[t][0];return s[0].toUpperCase()+s.slice(1)};
+
+function demo(){
+  const c=(id,p,text,item,opened,closed,done,fx,prov,cost,cause,links=[])=>({id,p,text,item,opened,closed,done,fx,prov,cost,cause,links,no:[],demo:1});
+  const f=(id,name,trades,price,we,note)=>({id,name,trades,price,we,note,phone:'',demo:1});
+  return {v:2,limit:500,seq:100,props:[
+    {id:'a',name:'Herzl 12, apt 4',lease:'Light bulbs: the tenant replaces them.\nBoiler and pipes: the landlord repairs them.'},
+    {id:'b',name:'Ben Yehuda 8, apt 2',lease:'Lost keys: the tenant pays for a new cylinder.'},
+    {id:'c',name:'Weizmann 30, apt 7',lease:''}],
+  fixers:[
+    f('f1','Avi Peretz',['plumber','boiler'],350,0,'Comes fast, small repairs'),
+    f('f2','Yossi Dahan',['plumber'],300,1,'Drains and pipes'),
+    f('f3','Dan Solar',['boiler'],450,0,'Repairs and replaces boilers'),
+    f('f4','Dana Levi',['electrician'],400,1,'Licensed'),
+    f('f5','Igor Blum',['electrician'],350,0,'Licensed'),
+    f('f6','Moshe Cool Air',['ac'],450,0,'Asks for the model first'),
+    f('f7','Noa Katz',['appliance'],380,0,'Ovens, fridges, washing machines'),
+    f('f8','Rami Azulay',['locksmith'],350,1,'Gives the price by phone'),
+    f('f9','Sami Haddad',['handyman','shutters'],250,0,'Small jobs in one visit'),
+    f('f10','Orly Green',['damp'],600,0,'Finds the water source, written report'),
+    f('f11','Eyal Sade',['pest'],450,0,'Written guarantee'),
+    f('f12','Ben Shaked',['gas'],400,1,'Licensed gas technician')],
+  repairs:[
+    c('d1','a','The boiler is leaking a little.','boiler',ago(290),ago(288),'Patched the tank','f1','Avi Peretz',350,'no'),
+    c('d2','a','Water under the boiler again','boiler',ago(160),ago(159),'Patched the tank again','f1','Avi Peretz',400,'no',['d1']),
+    c('d3','a','No electricity in half the apartment','electric',ago(75),ago(75),'Replaced a breaker, weekend price','f4','Dana Levi',1800,'yes'),
+    c('d4','b','The shower drain is blocked','drain',ago(210),ago(208),'Removed hair','f2','Yossi Dahan',300,'no'),
+    c('d5','b','The shower drain is blocked again','drain',ago(95),ago(94),'Removed hair','f2','Yossi Dahan',300,'no',['d4']),
+    {id:'d6',p:'a',text:'There is mold on the bedroom wall.',item:'mold',opened:ago(4),h:'f10',sent:1,links:[],no:[],demo:1},
+    {id:'d7',p:'b',text:'הניקוז במקלחת שוב סתום',item:'drain',opened:ago(1),links:[],no:[],demo:1}
+  ]};
+}
+let saveOk=true, S=load(), filter='all', undoState=null, toastT, lateT, draftP='a';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.v===2&&Array.isArray(s.repairs)&&Array.isArray(s.props)&&Array.isArray(s.fixers)) return s}catch(e){} return demo()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S)); saveOk=true}catch(e){saveOk=false}}
+const R=id=>S.repairs.find(r=>r.id===id), P=id=>S.props.find(p=>p.id===id), X=id=>S.fixers.find(f=>f.id===id), cur=()=>R((location.hash.match(/^#r=(\w+)/)||[])[1]);
+const itemName=r=>r.item==='other'?(r.custom||'Unknown item'):byKey(r.item).n;
+const same=(a,b)=>a.item===b.item&&(a.item!=='other'||(!!a.custom&&!!b.custom&&clean(a.custom).trim()===clean(b.custom).trim()));
+
+/* Earlier repairs: same apartment and same item only. */
+function matches(r){return S.repairs.filter(x=>x.id!==r.id&&x.p===r.p&&same(x,r)&&(x.opened<r.opened||(x.opened===r.opened&&S.repairs.indexOf(x)<S.repairs.indexOf(r)))).sort((a,b)=>b.opened.localeCompare(a.opened))}
+const linked=r=>matches(r).filter(m=>r.links.includes(m.id)), maybe=r=>matches(r).filter(m=>!r.links.includes(m.id)&&!r.no.includes(m.id));
+function leaseLines(r){return (P(r.p).lease||'').split('\n').map(l=>l.trim()).filter(l=>l&&(r.item==='other'?(r.custom&&clean(l).includes(clean(r.custom).trim())):classify(l).some(c=>c.k===r.item&&c.s>=1.4)))}
+const tenantLine=l=>/tenant|שוכר|דייר/i.test(l)&&!/landlord|owner|משכיר|בעל הדירה|בעלת הדירה/i.test(l);
+function weekend(){const d=new Date(),h=d.getHours(); return (d.getDay()===5&&h>=14)||(d.getDay()===6&&h<19)}
+const nth=n=>['','First','Second','Third'][n]||n+'th';
+
+/* The decision. Order: safety, urgency, ownership, lease note, confirmed repeat, answer, general step. */
+function advise(r){
+  const it=byKey(r.item), dg=danger(r.text+' '+(r.notes||'')), op=r.ans!=null?it.q[1+r.ans]:null, L=linked(r), lease=leaseLines(r).filter(tenantLine);
+  let u=op?op[1]:it.u, head=op?op[2]:it.d, why=it.y, pro=(op&&op[3])||it.pro, from=op?'Based on your answer':'First step for: '+itemName(r).toLowerCase();
+  if(!op&&/can't (lock|close)|cannot (lock|close)|locked out|לא ננעל|לא נועל|נעול בחוץ/.test(clean(r.text))&&u<2) u=2;
+  if(FRAGILE.test(clean(r.text))&&u===1){u=2;why='The message mentions someone who may need help faster. '+why}
+  const theirs=!dg&&!!op&&/^It belongs to the tenant/.test(op[2]);
+  if(dg){u=3;head=dg.s[0];why='The message says: '+dg.t.toLowerCase()+'. Safety comes before price.';from='Safety first';pro={gas:'gas',fire:'electrician',wetpower:'electrician',flood:'plumber',stuck:'committee'}[dg.k]}
+  else if(theirs){why='You answered that it is not yours. If the lease says something else, follow the lease.'}
+  else if(u<2&&lease.length){head='Your lease note says this is on the tenant. Ask them to arrange it';why='Your note: "'+lease[0]+'" Check the signed lease if the tenant disagrees.';from='From your lease notes'}
+  else if(L.length&&u<3){
+    const last=L[0], sum=L.reduce((a,x)=>a+Number(x.cost||0),0), covered=last.warranty&&last.warranty>=today();
+    head=covered?`Call ${last.prov||'the last fixer'} first. The repair is under warranty until ${fmtY(last.warranty)}`
+      :L.length>1?'Do not pay for the same fix again. Find the cause and get a price for a lasting repair'
+      :`Call ${last.prov||'the last fixer'} before you pay someone new. Ask why it came back`;
+    why=`${nth(L.length+1)} time in this apartment. You already paid ${money(sum)}.`; from='From the history of this apartment';
+  }
+  if(r.uOver!=null) u=r.uOver;
+  const own=theirs||(u<2&&lease.length>0&&!dg);
+  return {u,head,why,pro,from,dg,theirs,own,it,L,lease,late:u===3&&!dg};
+}
+/* Who can handle it. Rank: trade, then warranty or history here, weekend, usual price. */
+function options(r,a){
+  const M=matches(r).filter(x=>x.closed&&!r.no.includes(x.id)), needs=a.pro==='any'?['handyman']:a.pro==='committee'||a.pro==='provider'?[]:a.pro==='boiler'?['boiler','plumber']:[a.pro];
+  const fx=S.fixers.filter(f=>f.trades.some(t=>needs.includes(t))).map(f=>{
+    const h=M.filter(x=>x.fx===f.id), fail=h.length>1&&h.every(x=>x.cause!=='yes'), war=h.find(x=>x.warranty&&x.warranty>=today());
+    let s=(f.trades.includes(needs[0])?0:2)+(f.price||999)/1000, n=[];
+    if(war){s-=9;n.push(['good','Under warranty until '+fmtY(war.warranty)])}
+    else if(fail){s+=4;n.push(['bad',`Fixed this ${h.length} times here, ${money(h.reduce((t,x)=>t+Number(x.cost||0),0))}. It came back`])}
+    else if(h.length){s-=3;n.push(['info',`Did this here on ${fmtY(h[0].closed)}, ${money(h[0].cost)}. Ask about warranty`])}
+    if(M.length>1&&!h.length) n.push(['good','Second opinion']);
+    if(f.we&&weekend()&&a.u>=2){s-=1;n.push(['good','Works weekends'])}
+    return {f,s,n}}).sort((x,y)=>x.s-y.s);
+  const O=fx.map(x=>({h:x.f.id,t:x.f.name,d:x.f.trades.map(tradeName).join(', ')+(x.f.note?' · '+x.f.note:''),price:x.f.price?'usually '+money(x.f.price):'price unknown',n:x.n,f:x.f}));
+  const T={h:'tenant',t:'The tenant arranges it',d:a.lease.length?'Your lease note says so':a.theirs?'It belongs to the tenant':'Only if the lease or ownership says so',price:'₪0 for you',n:[],sys:1};
+  const C={h:'committee',t:'Building committee',d:'Shared areas, or the same problem at the neighbours',price:'ask first',n:[],sys:1};
+  const V={h:'company',t:'Internet or TV company',d:'Phone support first',price:'usually ₪0',n:[],sys:1};
+  const B={h:'limit',t:'The tenant books someone',d:'If you are busy or abroad. They need your OK above the limit',price:'up to '+money(S.limit),n:[],sys:1};
+  const list=a.own?[T,...O,C]:a.pro==='committee'?[C,...O,T]:a.pro==='provider'?[V,T]:[...O,B,C,T];
+  if(a.dg) list.splice(list.indexOf(T),1);
+  if(list[0]) list[0].rec=1; return list;
+}
+const hName=r=>({tenant:'The tenant',committee:'Building committee',company:'Internet or TV company',limit:'The tenant, up to '+money(S.limit)})[r.h]||(X(r.h)||{}).name||'';
+function stage(r){ // [number, short status, what to do, button]
+  if(r.closed) return [5,'Closed'];
+  if(!r.h) return [2,'Choose who','','Choose who handles it'];
+  if(!r.sent) return [3,'Send request',`Send the request to ${r.h==='tenant'||r.h==='limit'?'the tenant':hName(r)}`,'Go to the message'];
+  if(!r.visit) return [3,'Waiting for reply',r.h==='tenant'||r.h==='limit'?'Ask the tenant when it is done, then close':`Get a date and a full price from ${hName(r)}`,'Add price and date'];
+  return r.visit<today()?[4,'Visit passed','The visit date passed. Check with the tenant that it works','Close the repair']:[4,'Visit '+fmt(r.visit),`${hName(r)} comes on ${fmt(r.visit)}. After the visit, check that it works`,'Close the repair'];
+}
+function priceCheck(r){
+  const q=Number(r.quote); if(r.quote==null||r.quote==='') return null;
+  const f=X(r.h), bad=[]; if(q>S.limit) bad.push(`above your limit of ${money(S.limit)}`); if(f&&f.price&&q>f.price*1.3) bad.push(`higher than the usual ${money(f.price)} of ${f.name}`);
+  const p=matches(r).find(x=>x.closed&&x.cost&&!r.no.includes(x.id)); if(p&&q>p.cost*1.3) bad.push(`more than the ${money(p.cost)} you paid last time`);
+  return bad.length?{ok:0,t:`${money(q)} is ${bad.join(', and ')}. Ask what is included, or ask a second fixer before you say yes.`}:{ok:1,t:`${money(q)} is inside your limit. Ask for it in writing, including VAT.`};
+}
+const missing=r=>{const t=r.text+' '+(r.notes||''); return byKey(r.item).f.map(k=>F[k]).filter(f=>!(f[2]&&f[2].test(t)))};
+const heOf=r=>(r.lang||(isHe(r.text)?'he':'en'))==='he';
+
+/* Ready messages */
+function msg(r,k){
+  const a=advise(r), he=heOf(r), i=he?1:0, miss=missing(r).map(f=>f[i]), n=itemName(r), nh=r.item==='other'?(r.custom||'תקלה בדירה'):a.it.he, pn=P(r.p).name, bl=x=>x.map((l,j)=>(j+1)+'. '+l).join('\n'), f=X(r.h), first=f?f.name:'', pr=PROS[['committee','provider'].includes(a.pro)?'any':a.pro][i], last=a.L[0], lim=money(S.limit), nt=r.notes?(he?'פרטים: ':'Details: ')+r.notes+'\n':'';
+  if(k==='facts') return he?'היי, תודה שעדכנת.\n'+(a.dg?'קודם כול, בטיחות:\n'+bl(a.dg.h)+'\n\nכשבטוח, אשמח לקבל:\n':'כדי לטפל בזה בפעם אחת, אשמח לקבל:\n')+bl(miss)+'\n\n'+(a.u>=2?'אחזור אליך עוד היום.':'אעדכן אותך עד מחר.')
+    :'Hi, thanks for telling me.\n'+(a.dg?'Safety first:\n'+bl(a.dg.s)+'\n\nWhen it is safe, please send me:\n':'To fix this in one visit, please send me:\n')+bl(miss)+'\n\n'+(a.u>=2?'I will get back to you today.':'I will update you by tomorrow.');
+  if(k==='price') return he?`היי ${first}, קיבלתי את המחיר ${money(r.quote)}. מה כלול בו? חלקים, עבודה, ביקור ומע״מ? אפשר בבקשה פירוט בכתב לפני שמתחילים?`:`Hi ${first}, I got your price of ${money(r.quote)}. What does it include: parts, work, visit and VAT? Please send me the details in writing before you start.`;
+  if(k==='visit') return he?`היי, תיאמתי ביקור: ${hName(r)} ב-${fmtY(r.visit).replace(/(\d+) (\w+) (\d+)/,()=>r.visit.split('-').reverse().join('.'))}. האם יהיה מישהו בבית? נא לעדכן אותי אחרי הביקור אם הכול עובד.`:`Hi, the visit is set: ${hName(r)} on ${fmtY(r.visit)}. Will someone be home? Please tell me after the visit if everything works.`;
+  if(r.h==='tenant') return a.lease.length?(he?`היי, תודה שעדכנת.\nלפי מה שרשום אצלי מהחוזה: "${a.lease[0]}" לכן אבקש שתטפל/י בזה. אם זה נראה לך אחרת, אפשר לדבר.\nאם משהו לא בטוח, נא לכתוב לי מיד.`:`Hi, thanks for telling me.\nMy note from our lease says: "${a.lease[0]}" So please arrange this yourself. If you see it differently, tell me and we can talk.\nIf anything is unsafe, write to me right away.`)
+    :he?`היי, תודה שעדכנת.\nלפי מה שידוע לי, הטיפול בזה (${nh}) הוא באחריותך. אם זה לא נכון, נא לכתוב לי ונבדוק יחד בחוזה.\nאם משהו לא בטוח, נא להפסיק להשתמש ולכתוב לי מיד.`:`Hi, thanks for telling me.\nAs far as I know, this (${n.toLowerCase()}) is yours to arrange. If that is wrong, tell me and we will check the lease together.\nIf anything is unsafe, stop using it and write to me right away.`;
+  if(r.h==='limit') return he?`היי, אפשר להזמין ${pr} עד ${lim} כולל מע״מ.\n1. לפני שמתחילים, לבקש מחיר מלא בכתב ולשלוח לי\n2. לצלם לפני ואחרי ולשמור חשבונית\n3. אם המחיר גבוה יותר, רק לעצור את הנזק ולחכות לאישור שלי\nבסכנה מיידית, קודם מתקשרים לשירותי החירום.`:`Hi, you may call a ${pr}, up to ${lim} including VAT.\n1. Before work starts, get the full price in writing and send it to me\n2. Take photos before and after, and keep the receipt\n3. If it costs more, only stop the damage and wait for my OK\nIf there is immediate danger, call emergency services first.`;
+  if(r.h==='committee'||r.h==='company') return he?`שלום, יש תקלה בדירה: ${pn}.\nנושא: ${nh}\nההודעה שקיבלתי: "${r.text}"\n${nt}${r.h==='committee'?'האם יש אותה תקלה גם אצל דיירים אחרים? ':''}מי מטפל בזה ומתי זה צפוי להסתדר?`:`Hello, there is a problem at ${pn}.\nItem: ${n}\nThe message I got: "${r.text}"\n${nt}${r.h==='committee'?'Do other apartments have the same problem? ':''}Who is handling it, and when should it be fixed?`;
+  const again=last?(last.fx===r.h?(he?`תיקנת את זה כאן ב-${last.closed?last.closed.split('-').reverse().join('.'):''} (${last.done||'ללא פירוט'}) וזה חזר. האם יש אחריות, ומה הסיבה?\n`:`You fixed this here on ${last.closed?fmtY(last.closed):'an earlier visit'} (${last.done||'no details'}) and it came back. Is it under warranty, and what is the cause?\n`):(he?`זה כבר תוקן כאן בעבר (${last.done||'ללא פירוט'}) וחזר. חשוב לי למצוא את הסיבה.\n`:`This was fixed here before (${last.done||'no details'}) and came back. I want to find the cause this time.\n`)):'';
+  return he?`היי ${first}, יש לי תקלה בדירה.\nכתובת: ${pn}\nנושא: ${nh}\nההודעה שקיבלתי: "${r.text}"\n${nt}${again}לפני שמגיעים, נא לכתוב לי:\n1. מתי אפשר להגיע\n2. מחיר מלא כולל ביקור ומע״מ\n3. אילו חלקים כדאי להביא\n4. מה האחריות על התיקון`
+    :`Hi ${first}, I have a repair for you.\nAddress: ${pn}\nItem: ${n}\nThe message I got: "${r.text}"\n${nt}${again}Before you come, please tell me:\n1. When you can arrive\n2. The full price, including the visit and VAT\n3. Which parts you should bring\n4. The warranty on the work`;
+}
+
+/* View parts */
+const door=(p,big)=>{const i=S.props.findIndex(x=>x.id===p.id), no=(p.name.match(/(\d+)\s*$/)||[,i+1])[1];return `<svg class="door ${big?'big':''}" viewBox="0 0 30 40" aria-hidden="true"><path d="M2 40V4a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v36z" fill="${COLORS[i%3]}"/><circle cx="23" cy="23" r="1.8" fill="#fff"/><text x="15" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${esc(String(no).slice(0,3))}</text></svg>`};
+const pill=(u)=>`<span class="pill u${u}">${U[u]}</span>`;
+const waBtn=(k,p='primary')=>`<a class="btn ${p}" data-wa="${k}" href="https://wa.me/" target="_blank" rel="noopener">Open in WhatsApp</a><button class="btn" data-copy="${k}">Copy</button>`;
+const box=(r,k)=>`<pre dir="${heOf(r)?'rtl':'ltr'}" id="m-${k}">${esc(msg(r,k))}</pre>`;
+const langs=r=>`<span class="lang" role="group" aria-label="Message language"><button data-lang="he" aria-pressed="${heOf(r)}">עברית</button><button data-lang="en" aria-pressed="${!heOf(r)}">English</button></span>`;
+function boardCard(r){const a=advise(r),n=linked(r).length;return `<a class="job" href="#r=${r.id}" ><span class="jt">${door(P(r.p))}<span><b>${esc(itemName(r))}</b><small>${esc(P(r.p).name)}</small></span>${r.closed?'':pill(a.u)}</span>
+  <span class="jn">${r.closed?esc(r.done||'Work not recorded'):!r.h?esc(a.head):esc(stage(r)[2])}</span><small>${r.closed?`${fmt(r.closed)}${r.cost!=null&&r.cost!==''?' · '+money(r.cost):''}${r.prov?' · '+esc(r.prov):''}`:`Opened ${fmt(r.opened)}`}${n?` · <em>${n+1} times here</em>`:!r.closed&&maybe(r).length?' · <em>may be a repeat</em>':''}</small></a>`}
+function dash(){
+  const inF=r=>filter==='all'||r.p===filter, all=S.repairs.filter(inF), open=all.filter(r=>!r.closed).sort((a,b)=>advise(b).u-advise(a).u||a.opened.localeCompare(b.opened)), done=all.filter(r=>r.closed).sort((a,b)=>b.closed.localeCompare(a.closed));
+  const y=done.filter(r=>r.closed>=ago(365)), paid=y.reduce((a,r)=>a+Number(r.cost||0),0), rep=y.filter(r=>linked(r).length), repPaid=rep.reduce((a,r)=>a+Number(r.cost||0),0), wait=open.filter(r=>!r.h).length;
+  const cols=[['Decide','Nobody is on it yet',open.filter(r=>!r.h)],['Agree','Waiting for a price or a date',open.filter(r=>r.h&&stage(r)[0]===3)],['Visit booked','Check that it works, then close',open.filter(r=>r.h&&stage(r)[0]===4)],['Closed','Saved for next time',done]];
+  return `<div class="dash"><section class="cta"><h1>${wait?`${wait} ${wait===1?'repair needs':'repairs need'} a decision`:open.length?'Every open repair has an owner':'Nothing is broken'}</h1><p>Paste what the tenant wrote. Get the next step, the right person and a ready text.</p><a class="btn primary big" href="#new">Report a problem</a></section>
+  <section class="doors" aria-label="Your apartments">${S.props.map(p=>{const rs=S.repairs.filter(r=>r.p===p.id),o=rs.filter(r=>!r.closed).length,c=rs.filter(r=>r.closed&&r.closed>=ago(365)).reduce((a,r)=>a+Number(r.cost||0),0);return `<div class="dcard"><button data-filter="${p.id}" aria-pressed="${filter===p.id}">${door(p,1)}<span><b>${esc(p.name)}</b><small>${o?o+' open':'All quiet'} · ${money(c)} this year</small></span></button><button class="link" data-edit="${p.id}" aria-label="Name and lease notes, ${esc(p.name)}">Name and lease notes</button></div>`}).join('')}</section>
+  <section class="nums"><p><b>${money(paid)}</b>paid in 12 months</p><p><b>${money(repPaid)}</b>${rep.length?'of it for problems that came back':'paid for problems that came back'}</p>${filter!=='all'?`<button class="link" data-filter="all">Show all apartments</button>`:''}</section></div>
+  <div class="board">${cols.map((c,i)=>`<section class="col c${i}"><header><h2>${c[0]}</h2><span>${c[2].length}</span></header><p class="quiet">${c[1]}</p>${c[2].slice(0,i===3&&!S.showAll?3:99).map(boardCard).join('')||'<p class="none">Empty</p>'}${i===3&&c[2].length>3?`<button class="link" id="showall">${S.showAll?'Show less':`Show all ${c[2].length}`}</button>`:''}</section>`).join('')}</div>
+  <section class="next"><h2>Next phase</h2><div>${NEXT.map((n,i)=>`<button data-next="${i}">${n[0]}<span>Not working yet</span></button>`).join('')}</div></section>`;
+}
+const NEXT=[['Connect WhatsApp','Tikun would read new tenant messages and open the repair by itself. This removes the copy and paste step. It needs the WhatsApp Business API and permission from the tenant.'],
+ ['Alert when nobody answers','If a repair waits for 1 hour, Tikun would alert you, then your backup person. In the log, the 5 cases with a slow response cost ₪6,950 of ₪11,030. It needs a server that runs all the time.'],
+ ['Check photos with AI','AI would look at the photo, name the item and read the model number, and you would confirm it. It needs a secure server for the AI service.']];
+const STEPS=['Report','Decide','Agree','Close'];
+const stepper=(n,r)=>`<nav class="steps" aria-label="Steps"><a class="exit" href="#">← Dashboard</a><ol>${STEPS.map((s,i)=>{const k=i+1,can=r&&k>1&&(k===2||r.h),c=k===n?'cur':k<n?'past':'';return `<li class="${c}" ${k===n?'aria-current="step"':''}>${can&&k!==n?`<a href="#r=${r.id}/${k}"><i>${k}</i>${s}</a>`:`<span><i>${k}</i>${s}</span>`}</li>`}).join('')}</ol></nav>`;
+function report(){return `${stepper(1)}<form class="report" id="add"><div><h1>What broke?</h1><p>Paste the tenant's message as it is. Hebrew or English.</p></div>
+  <div class="rf"><label class="sr" for="txt">What happened</label><textarea id="txt" dir="auto" rows="5" placeholder="The kitchen window does not close"></textarea><p class="error" id="err" role="alert" hidden></p>
+  <fieldset><legend>Which apartment?</legend><div class="pick">${S.props.map(p=>`<label><input type="radio" name="prop" value="${p.id}" ${(filter==='all'?draftP:filter)===p.id?'checked':''}><span>${door(p)}${esc(p.name)}</span></label>`).join('')}</div></fieldset>
+  <button class="btn primary big">Get the next step</button></div></form>`}
+function work(r,n){
+  const a=advise(r), st=stage(r), p=P(r.p), M=maybe(r), O=options(r,a), found=classify(r.text), hit=found.find(f=>f.k===r.item), alt=found.filter(f=>f.k!==r.item).slice(0,2), lease=leaseLines(r), days=a.u>=2?3:30, pc=priceCheck(r), miss=missing(r), f=X(r.h), isT=r.h==='tenant'||r.h==='limit';
+  const past=(x,on)=>`<div class="pastr"><div><b>${x.closed?fmtY(x.closed):'Still open'}</b><p dir="auto">${esc(x.text)}</p><p class="quiet">${x.closed?`${esc(x.done||'Work not recorded')} · ${esc(x.prov||'Fixer not recorded')} · ${x.cost!=null&&x.cost!==''?money(x.cost):'cost not recorded'}${x.cause==='no'?' · cause not found':''}`:'Maybe the same report twice.'}</p></div>${r.closed?'':on?`<button class="link" data-unlink="${x.id}">Not the same</button>`:`<span class="yn"><button class="btn sm" data-link="${x.id}">Yes, same problem</button><button class="link" data-no="${x.id}">No</button></span>`}</div>`;
+  const hist=`<section class="card ${M.length&&!r.closed?'ask':''}"><h2>${M.length&&!r.closed?'This item broke here before. Same problem?':a.L.length?'Confirmed: this came back':'Before in this apartment'}</h2>${M.map(x=>past(x)).join('')}${a.L.map(x=>past(x,1)).join('')}${!M.length&&!a.L.length?`<p class="quiet">${r.item==='other'&&!r.custom?'Name the item to look for earlier repairs.':'No earlier repair of this item here.'}</p>`:''}${r.no.length&&!r.closed?'<button class="link" id="showno">Show dismissed repairs</button>':''}</section>`;
+  const title=`<header class="title">${door(p,1)}<div><h1>${esc(itemName(r))}</h1><p class="quiet">${esc(p.name)} · opened ${fmt(r.opened)}${r.demo?' · demo example':''}</p></div>${r.closed||n===2||a.dg?'':pill(a.u)}</header>`;
+  const safety=a.dg?`<section class="hero u3"><p>${pill(3)}<span>Safety first</span></p><h2>${esc(a.head)}</h2><ol>${a.dg.s.slice(1).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="why">${esc(a.why)} <b>Call, do not only text.</b></p>${['gas','fire','stuck'].includes(a.dg.k)?'<div class="acts"><a class="btn hot" href="tel:102">Call 102 (fire and rescue)</a></div>':''}</section>`:'';
+  if(r.closed) return `<nav class="steps"><a class="exit" href="#">← Dashboard</a></nav>${title}<div class="two"><div><section class="hero done"><p>Closed ${fmtY(r.closed)}</p><h2>${esc(r.done||'Work not recorded')}</h2><p>${esc(r.prov||'Fixer not recorded')} · ${r.cost!=null&&r.cost!==''?money(r.cost):'cost not recorded'}${r.cause==='yes'?' · cause found':r.cause==='no'?' · cause not found':''}${r.warranty?' · warranty until '+fmtY(r.warranty):''}</p><button class="btn" id="reopen">Reopen</button></section></div><div><section class="card"><h2>The report</h2><p class="said" dir="auto">${esc(r.text)}</p></section>${hist}</div></div>`;
+  let body='', nav='';
+  if(n===2){
+    body=`<div class="two"><div>${safety||`<section class="hero u${a.u}" aria-live="polite"><p>${pill(a.u)}<span>${esc(a.from)}</span></p><h2>${esc(a.head)}</h2><p class="why">${esc(a.why)}${a.late?' <b>Call, do not only text.</b>':''}</p>${weekend()&&a.u<3&&!a.own&&!['committee','provider'].includes(a.pro)?`<p class="why">It is the weekend. ${a.u===2?'If it is safe to wait, ask for two prices: now and Sunday.':'This can wait until Sunday, and a normal day usually costs less.'}</p>`:''}
+      <fieldset><legend>${esc(a.it.q[0])}</legend><div class="chips">${a.it.q.slice(1).map((o,i)=>`<button type="button" class="chip" data-ans="${i}" aria-pressed="${r.ans===i}">${esc(o[0])}</button>`).join('')}</div></fieldset></section>`}
+     ${M.length||a.L.length||r.no.length?hist:''}
+     <section class="card"><h2>The report</h2><p class="said" dir="auto">${esc(r.text)}</p>
+      <div class="fields"><label>Item<select id="item">${[...ITEMS].sort((x,y)=>x.n.localeCompare(y.n)).map(i=>`<option value="${i.k}" ${i.k===r.item?'selected':''}>${i.n}</option>`).join('')}<option value="other" ${r.item==='other'?'selected':''}>Something else</option></select></label>
+      ${r.item==='other'?`<label>Name it<input id="custom" list="names" dir="auto" value="${esc(r.custom||'')}" placeholder="Example: doorbell"><datalist id="names">${[...new Set(S.repairs.filter(x=>x.custom).map(x=>x.custom))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label>`:''}
+      <label>Apartment<select id="pmove">${S.props.map(x=>`<option value="${x.id}" ${x.id===r.p?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <label>Urgency<select id="urg"><option value="">${U[advise({...r,uOver:null}).u]} (suggested)</option>${U.map((u,i)=>`<option value="${i}" ${r.uOver===i?'selected':''}>${u}</option>`).join('')}</select></label></div>
+      <p class="quiet">${r.manual?'You chose the item.':hit?'We found: '+esc(hit.words.join(', '))+'.':'We do not know this item. Please name it or choose one.'} ${alt.length?'Could also be '+alt.map(x=>`<button class="link" data-alt="${x.k}">${byKey(x.k).n}</button>`).join(' or '):''}</p>
+      ${miss.length?`<details class="more" ${a.dg?'open':''}><summary>${a.dg?'Safety text for the tenant':`Ask the tenant for ${miss.length} missing ${miss.length===1?'fact':'facts'}`}</summary>${box(r,'facts')}<div class="acts">${waBtn('facts','')}${langs(r)}</div></details>`:''}
+      <label class="full">What the tenant answered<textarea id="notes" dir="auto" rows="2" placeholder="Added to the text for the fixer">${esc(r.notes||'')}</textarea></label></section></div>
+     <div><section class="card who" id="who"><h2>Who handles it?</h2>${r.h&&!O.some(o=>o.h===r.h)?`<p class="warnbox">You chose ${esc(hName(r)||'someone')}, who does not match this item now. Please check.</p>`:''}
+      <div class="opts" role="group" aria-label="Who handles it">${O.map((o,i)=>`${o.sys&&i&&!O[i-1].sys?'<h3>Or without a fixer of yours</h3>':''}<button class="opt ${o.sys?'sys':''}" data-h="${o.h}" aria-pressed="${r.h===o.h}"><span class="av">${o.f?esc(o.t.split(' ').map(w=>w[0]).join('').slice(0,2)):'→'}</span><span><b>${esc(o.t)}</b>${o.rec?' <em>Suggested</em>':''}<small>${esc(o.d)}</small>${o.n.map(n=>`<small class="${n[0]}">${esc(n[1])}</small>`).join('')}</span><span class="price">${o.price}</span></button>`).join('')}</div>
+      ${!O.some(o=>o.f)&&!['committee','provider'].includes(a.pro)?`<p class="quiet">You have no ${PROS[a.pro][0]} in your list yet.</p>`:''}<button class="link" data-newfix="${TRADES.includes(a.pro)?a.pro:'handyman'}">Add your own fixer</button></section>
+      <section class="card"><h2>Who pays?</h2>${lease.length?lease.map(l=>`<p class="note" dir="auto">${esc(l)}</p>`).join('')+'<p class="quiet">Your own lease note, not a legal decision.</p>':'<p class="quiet">No lease note for this item, so we do not know. Check the lease.</p>'}<button class="link" data-edit="${p.id}">Edit lease notes</button>
+      ${a.own?'':`<p class="quiet">Repair by ${fmt(iso(+new Date(r.opened+'T12:00')+days*DAY))}. Israeli rental law generally gives up to ${days} days from the tenant's request for ${days===3?'an urgent':'a regular'} defect. Not legal advice.</p>`}</section></div></div>`;
+    nav=`<a class="btn" href="#">Save and exit</a>${r.h?`<a class="btn primary" href="#r=${r.id}/3">Next: ${isT?'send the text':'send and agree'}</a>`:'<button class="btn primary" id="towho">Choose who handles it</button>'}`;
+  }
+  if(n===3){
+    body=`${safety}<div class="two ${isT?'one':''}"><div><section class="card"><h2>1. Send this to ${r.h==='limit'||r.h==='tenant'?'the tenant':esc(hName(r))}</h2>${r.h==='limit'?`<label class="short">Your price limit (₪)<input id="limit" inputmode="numeric" value="${S.limit}"></label>`:''}${box(r,'main')}<div class="acts">${waBtn('main')}${langs(r)}</div>${f&&!f.phone?`<p class="quiet">No phone saved for ${esc(f.name)}, so WhatsApp will ask you to choose a contact. <button class="link" data-fix="${f.id}">Add phone</button></p>`:''}
+      <label class="check"><input type="checkbox" id="sent" ${r.sent?'checked':''}> I sent it</label></section></div>
+     ${isT?'':`<div><section class="card"><h2>2. Agree on price and date</h2><div class="fields"><label>Price you got (₪)<input id="quote" inputmode="decimal" value="${esc(r.quote??'')}" placeholder="Full price"></label><label>Visit date<input type="date" id="visit" value="${esc(r.visit||'')}"></label><label>Your price limit (₪)<input id="limit" inputmode="numeric" value="${S.limit}"></label></div>
+      ${pc?`<div class="pc ${pc.ok?'ok':'high'}" role="status"><b>${pc.ok?'Price looks fine':'Check this price'}</b><p>${esc(pc.t)}</p>${pc.ok?'':`<div class="acts">${waBtn('price','')}</div>`}</div>`:'<p class="quiet">Write the price before you say yes. We compare it with your limit, the usual price of this fixer, and what you paid last time.</p>'}</section>
+      ${r.visit?`<section class="card"><h2>3. Tell the tenant</h2>${box(r,'visit')}<div class="acts">${waBtn('visit','')}</div></section>`:''}</div>`}</div>`;
+    nav=`<a class="btn" href="#r=${r.id}/2">Back</a><a class="btn" href="#">Save and exit</a><a class="btn ${r.sent?'primary':''}" href="#r=${r.id}/4">Next: close it</a>`;
+  }
+  if(n===4){
+    body=`${safety}<div class="two"><div><section class="card"><h2>Is it fixed?</h2><p class="quiet">All fields are optional. They help you next time.</p><form id="close"><div class="fields wide"><label>What was done<input id="c-done" dir="auto"></label><label>Who did it<input id="c-prov" dir="auto" value="${esc(f?f.name:'')}"></label><label>Final cost (₪)<input id="c-cost" inputmode="decimal" value="${esc(r.quote??'')}"></label><label>Was the cause found?<select id="c-cause"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label><label>Warranty until<input type="date" id="c-war"></label></div><p class="error" id="cerr" role="alert" hidden></p><button class="btn primary big">Close the repair</button></form></section></div>
+     <div><section class="card"><h2>This repair</h2><p class="said" dir="auto">${esc(r.text)}</p><dl><dt>Handled by</dt><dd>${esc(hName(r)||'Not chosen')}</dd><dt>Price agreed</dt><dd>${r.quote!=null&&r.quote!==''?money(r.quote):'Not recorded'}</dd><dt>Visit</dt><dd>${r.visit?fmtY(r.visit):'No date'}</dd></dl></section>${a.L.length||M.length?hist:''}</div></div>`;
+    nav=`<a class="btn" href="#r=${r.id}/${r.h?3:2}">Back</a><a class="btn" href="#">Not yet, save and exit</a>`;
+  }
+  return `${stepper(n,r)}${title}${body}<div class="dock">${nav}</div>`;
+}
+let lastV='';
+function render(keep){
+  clearTimeout(lateT);
+  const r=cur(), h=location.hash, y=scrollY, ae=document.activeElement, sel=ae&&ae!==document.body?(ae.id?'#'+ae.id:[...ae.attributes].filter(t=>t.name.startsWith('data-')).map(t=>`[${t.name}="${t.value}"]`).join('')):'';
+  let n=Number((h.match(/\/(\d)$/)||[])[1])||(r?Math.min(stage(r)[0],4):0); if(r&&!r.h&&n===3)n=2; if(n<2)n=2;
+  const op=[...document.querySelectorAll('#main details[open] summary')].map(s=>s.textContent), typed=keep?[...document.querySelectorAll('[id^="c-"],#txt')].filter(i=>i.value!==i.defaultValue&&!(i.tagName==='SELECT'&&!i.value)).map(i=>[i.id,i.value]):[];
+  $('#main').innerHTML=r?work(r,n):h==='#new'?report():dash(); $('#warn').hidden=saveOk; $('#fixn').textContent=S.fixers.length;
+  const v=h+n; $('#main').classList.toggle('enter',v!==lastV); lastV=v;
+  if(keep){document.querySelectorAll('#main details').forEach(d=>{if(op.includes(d.querySelector('summary').textContent))d.open=true});typed.forEach(([i,v])=>{const e=document.getElementById(i);if(e)e.value=v});scrollTo(0,y);if(sel){const e=$(sel);e&&e.focus({preventScroll:true})}}else{scrollTo(0,0);if(h==='#new')$('#txt').focus({preventScroll:true})}
+}
+function up(fn,late){const r=cur(); if(!r)return; fn(r); save(); if(late){clearTimeout(lateT);lateT=setTimeout(()=>render(true),350)}else render(true)}
+function toast(t,undo){$('#toast').hidden=false;$('#toast span').textContent=t;$('#undo').hidden=!undo;undoState=undo||null;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').hidden=true,6000)}
+const snap=()=>JSON.stringify(S), relink=r=>{r.links=[];r.no=[]}, clearH=r=>{delete r.h;delete r.sent;delete r.quote;delete r.visit};
+function customGuess(text){const t=clean(text);return S.repairs.filter(r=>r.item==='other'&&r.custom&&t.includes(clean(r.custom).trim())).map(r=>r.custom)[0]||''}
+const wa=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='972'+d.slice(1);return d};
+const num=v=>{const c=String(v).replace(/[₪,\s]/g,'');if(c==='')return null;const n=Number(c);return isFinite(n)&&n>=0?n:NaN};
+
+/* Fixers */
+function fixList(){$('#fbody').innerHTML=`<p class="quiet">The sample fixers and their prices are invented. Replace them with people you know.</p>${TRADES.map(t=>{const l=S.fixers.filter(f=>f.trades[0]===t);return l.length?`<h3>${tradeName(t)}</h3>${l.map(f=>`<button class="opt" data-fix="${f.id}"><span class="av">${esc(f.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</span><span><b>${esc(f.name)}</b>${f.demo?' <em>Sample</em>':''}<small>${esc(f.trades.map(tradeName).join(', '))}${f.we?' · works weekends':''}${f.phone?' · '+esc(f.phone):''}</small></span><span class="price">${f.price?money(f.price):''}</span></button>`).join('')}`:''}).join('')||'<p>No fixers yet. Add the first one.</p>'}`}
+function fixForm(f,trade){const d=$('#fx');$('#fxform').dataset.id=f?f.id:'';$('#fxt').textContent=f?'Edit fixer':'Add a fixer';$('#x-name').value=f?f.name:'';$('#x-trade').innerHTML=TRADES.map(t=>`<option value="${t}" ${(f?f.trades[0]:trade)===t?'selected':''}>${tradeName(t)}</option>`).join('');$('#x-phone').value=f?f.phone:'';$('#x-price').value=f?f.price||'':'';$('#x-we').checked=!!(f&&f.we);$('#x-note').value=f?f.note||'':'';$('#x-err').hidden=true;$('#x-del').hidden=!f;d.showModal()}
+
+document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
+  if(id==='add'){const t=$('#txt').value.trim(); if(!t){$('#err').textContent='Write what happened first.';$('#err').hidden=false;$('#txt').focus();return}
+    const cu=customGuess(t), c=classify(t)[0], other=!!cu||!c, r={id:'r'+(++S.seq),p:$('[name=prop]:checked').value,text:t,item:other?'other':c.k,custom:other?cu:'',opened:today(),links:[],no:[]};
+    S.repairs.push(r);save();location.hash='r='+r.id+'/2'}
+  if(id==='close'){const n=num($('#c-cost').value); if(Number.isNaN(n)){$('#cerr').textContent='Write the cost as a number, for example 350.';$('#cerr').hidden=false;$('#c-cost').focus();return}
+    const b=snap(), r=cur(), prov=$('#c-prov').value.trim(), f=S.fixers.find(f=>f.name===prov); Object.assign(r,{closed:today(),done:$('#c-done').value.trim(),prov,fx:f?f.id:'',cost:n,cause:$('#c-cause').value,warranty:$('#c-war').value});save();location.hash='';toast('Closed and saved to the history.',b)}
+  if(id==='pform'){const p=P(e.target.dataset.id);p.name=$('#pname').value.trim()||p.name;p.lease=$('#please').value.trim();save();$('#pd').close();render(true);toast('Saved.')}
+  if(id==='fxform'){const name=$('#x-name').value.trim(), price=num($('#x-price').value), bad=!name?'Write a name.':Number.isNaN(price)?'Write the price as a number.':''; if(bad){$('#x-err').textContent=bad;$('#x-err').hidden=false;return}
+    let f=X(e.target.dataset.id), t=$('#x-trade').value; const isNew=!f; if(!f){f={id:'x'+(++S.seq),trades:[t]};S.fixers.push(f)} if(f.trades[0]!==t)f.trades=[t]; Object.assign(f,{name,price,phone:$('#x-phone').value.trim(),we:$('#x-we').checked?1:0,note:$('#x-note').value.trim()});delete f.demo;save();$('#fx').close();fixList();render(true);toast(isNew?'Fixer added.':'Fixer saved.')}
+});
+document.addEventListener('change',e=>{const v=e.target.value;switch(e.target.id){
+  case'item':up(r=>{r.item=v;r.manual=1;r.ans=null;relink(r);clearH(r)});break;
+  case'custom':up(r=>{r.custom=v.trim();r.manual=1;relink(r)},1);break;
+  case'pmove':up(r=>{r.p=v;relink(r)});break;
+  case'urg':up(r=>{r.uOver=v===''?null:+v});break;
+  case'notes':up(r=>{r.notes=v.trim()},1);break;
+  case'sent':up(r=>{r.sent=e.target.checked?1:0});break;
+  case'quote':{const n=num(v);if(Number.isNaN(n)){toast('Write the price as a number, for example 350.');break}up(r=>{r.quote=n;if(n!=null)r.sent=1},1);break}
+  case'visit':up(r=>{r.visit=v;if(v)r.sent=1},1);break;
+  case'limit':{const n=num(v);if(n!==null&&!Number.isNaN(n))S.limit=n;save();lateT=setTimeout(()=>render(true),350)}
+ } if(e.target.name==='prop')draftP=v});
+document.addEventListener('click',async e=>{
+  const w=e.target.closest('[data-wa]'); if(w){const r=cur(),k=w.dataset.wa,f=X(r.h);w.href='https://wa.me/'+((k==='main'||k==='price')&&f?wa(f.phone):'')+'?text='+encodeURIComponent(msg(r,k));return}
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ans!=null)up(r=>{r.ans=r.ans===+d.ans?null:+d.ans});
+  if(d.alt)up(r=>{r.item=d.alt;r.manual=1;r.ans=null;relink(r);clearH(r)});
+  if(d.link)up(r=>{r.links.push(d.link)}); if(d.unlink)up(r=>{r.links=r.links.filter(x=>x!==d.unlink)});
+  if(d.no)up(r=>{r.no.push(d.no)}); if(b.id==='showno')up(r=>{r.no=[]});
+  if(d.lang)up(r=>{r.lang=d.lang});
+  if(d.h){const r=cur();if(r.h!==d.h){clearH(r);r.h=d.h;save()}location.hash='r='+r.id+'/3'}
+  if(b.id==='towho'){$('#who').scrollIntoView({block:'start'});const o=$('#who .opt');o&&o.focus({preventScroll:true})}
+  if(b.id==='showall'){S.showAll=!S.showAll;render(true)}
+  if(d.filter){filter=filter===d.filter?'all':d.filter;render(true)}
+  if(b.id==='reopen')up(r=>{delete r.closed});
+  if(d.copy){const r=cur(),t=msg(r,d.copy);try{await navigator.clipboard.writeText(t);toast('Copied.')}catch(x){const g=document.createRange(),s=getSelection();g.selectNodeContents($('#m-'+d.copy)||b);s.removeAllRanges();s.addRange(g);toast(document.execCommand('copy')?'Copied.':'Copy is blocked here. Please copy the text by hand.')}}
+  if(d.edit){const p=P(d.edit);$('#pform').dataset.id=p.id;$('#pname').value=p.name;$('#please').value=p.lease||'';$('#pd').showModal()}
+  if(d.next){const n=NEXT[d.next];$('#nt').textContent=n[0];$('#nb').textContent=n[1];$('#nd').showModal()}
+  if(b.id==='fixers'){fixList();$('#fl').showModal()} if(b.id==='fadd')fixForm(null,'plumber'); if(d.fix)fixForm(X(d.fix)); if(d.newfix)fixForm(null,d.newfix);
+  if(b.id==='x-del'){const o=snap(),i=$('#fxform').dataset.id;S.fixers=S.fixers.filter(f=>f.id!==i);S.repairs.forEach(r=>{if(!r.closed&&r.h===i)clearH(r)});save();$('#fx').close();if($('#fl').open)$('#fl').close();render(true);toast('Fixer removed.',o)}
+  if(d.close!=null)b.closest('dialog').close();
+  if(b.id==='reset'||b.id==='empty'){const o=snap();S=demo();if(b.id==='empty'){S.repairs=[];S.fixers=[];S.props.forEach((p,i)=>{p.name='Apartment '+(i+1);p.lease=''})}filter='all';save();if(location.hash)location.hash='';render();toast(b.id==='empty'?'Demo removed. Add your apartments and fixers.':'Demo data is back.',o)}
+  if(b.id==='undo'&&undoState){S=JSON.parse(undoState);save();render(true);toast('Undone.')}
+});
+addEventListener('hashchange',()=>render());
+save();render();
+</script></body></html>
